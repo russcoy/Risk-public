@@ -10,9 +10,10 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PACKAGES_FILE="${PACKAGES_FILE:-$SCRIPT_DIR/packages.txt}"
-ADB="${ADB:-$HOME/android-tools/platform-tools/adb}"
+ADB="${ADB:-$HOME/Claude/fire-tv/android-tools/platform-tools/adb}"
+[[ -x "$ADB" ]] || ADB="$HOME/android-tools/platform-tools/adb"
 [[ -x "$ADB" ]] || ADB="$(command -v adb || true)"
-[[ -n "$ADB" ]] || { echo "adb not found. Install platform-tools to ~/android-tools or set ADB=." >&2; exit 1; }
+[[ -n "$ADB" ]] || { echo "adb not found. Install platform-tools to ~/Claude/fire-tv/android-tools or set ADB=." >&2; exit 1; }
 
 IP="${1:-}"; [[ -n "$IP" && "$IP" != -* ]] || { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
 shift
@@ -58,4 +59,4 @@ for pkg in "${pkgs[@]}"; do
 done
 
 echo
-echo "Restart the TV (Settings > My Fire TV > Restart) to finish."
+echo "Restart the TV (Settings > Device & Software > Restart) to finish."

@@ -14,9 +14,10 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PACKAGES_FILE="${PACKAGES_FILE:-$SCRIPT_DIR/packages.txt}"
-ADB="${ADB:-$HOME/android-tools/platform-tools/adb}"
+ADB="${ADB:-$HOME/Claude/fire-tv/android-tools/platform-tools/adb}"
+[[ -x "$ADB" ]] || ADB="$HOME/android-tools/platform-tools/adb"
 [[ -x "$ADB" ]] || ADB="$(command -v adb || true)"
-[[ -n "$ADB" ]] || { echo "adb not found. Install platform-tools to ~/android-tools or set ADB=." >&2; exit 1; }
+[[ -n "$ADB" ]] || { echo "adb not found. Install platform-tools to ~/Claude/fire-tv/android-tools or set ADB=." >&2; exit 1; }
 
 # Packages that must never be disabled, whatever packages.txt says.
 PROTECTED=(
@@ -26,6 +27,10 @@ PROTECTED=(
   com.amazon.tv.inputpreference.service
   com.amazon.tv.oobe
   com.amazon.tv.ime
+  com.amazon.venezia
+  com.amazon.device.software.ota
+  com.amazon.tv.forcedotaupdater.v2
+  com.amazon.tv.easyupgrade
   com.android.systemui
   com.android.settings
 )
@@ -109,4 +114,4 @@ done < "$PACKAGES_FILE"
 
 echo
 echo "Done: $done_n changed, $skip_n skipped, $fail_n failed."
-(( DRY_RUN )) || { [[ -s "$log" ]] && echo "Log: $log"; echo "Restart the TV (Settings > My Fire TV > Restart) to clear cached ads."; }
+(( DRY_RUN )) || { [[ -s "$log" ]] && echo "Log: $log"; echo "Restart the TV (Settings > Device & Software > Restart) to clear cached ads."; }
