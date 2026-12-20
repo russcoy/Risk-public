@@ -7,6 +7,10 @@
     <string name="tile_cable">Cable (HDMI %1$d)</string>
     <string name="cable_fallback">Couldn\'t open the cable box here. Pick HDMI %1$d in Inputs.</string>
     <string name="cable_port_title">Which HDMI input is the cable box on?</string>
+    <string name="weather_pick_title">Weather city</string>
+    <string name="weather_search">Search for a city…</string>
+    <string name="weather_search_hint">e.g. Guanajuato</string>
+    <string name="weather_no_results">No city found with that name</string>
     <string name="tile_airplay">AirPlay</string>
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_bluetooth">Bluetooth</string>
@@ -14,7 +18,7 @@
     <string name="tile_amazon_home">Fire TV home</string>
     <string name="picker_title">All apps</string>
     <string name="picker_hint">Select opens an app. Hold Select (or press ☰) to pin or unpin it on Home. Pinned apps show a ★.</string>
-    <string name="menu_hint">Hold Select (or press Menu ☰) on a tile to move or remove it</string>
+    <string name="menu_hint">Hold Select (or ☰) on a tile to move or remove it · Select the weather to change city</string>
     <string name="menu_title">%1$s</string>
     <string name="menu_move_left">Move left</string>
     <string name="menu_move_right">Move right</string>

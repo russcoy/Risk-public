@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -29,6 +30,9 @@ class MainActivity : Activity() {
         grid.layoutManager = GridLayoutManager(this, COLUMNS)
         grid.adapter = adapter
         grid.itemAnimator = null
+        findViewById<TextView>(R.id.weather).setOnClickListener { v ->
+            Weather.showPicker(this) { Weather.showIn(v as TextView) }
+        }
     }
 
     override fun onResume() {
