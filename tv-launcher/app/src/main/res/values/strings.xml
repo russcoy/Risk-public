@@ -10,6 +10,8 @@
     <string name="weather_pick_title">Weather city</string>
     <string name="weather_search">Search for a city…</string>
     <string name="weather_search_hint">e.g. Guanajuato</string>
+    <string name="weather_use_c">Show temperatures in °C</string>
+    <string name="weather_use_f">Show temperatures in °F</string>
     <string name="weather_no_results">No city found with that name</string>
     <string name="tile_airplay">AirPlay</string>
     <string name="tile_wifi">Wi-Fi</string>

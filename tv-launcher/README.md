@@ -189,7 +189,7 @@ Undo by putting the old value back.
 | Starting apps | `DEFAULT_PINS` in `Pins.kt` |
 | Columns | `COLUMNS` in `MainActivity.kt`, tile size in `res/values/dimens.xml` |
 | Colours | `res/values/colors.xml`, background in `res/drawable/bg.xml` |
-| Weather city | On the TV: press Up to the weather line and Select it (presets or search any city). One-click presets: `PRESETS` in `Weather.kt` |
+| Weather city | On the TV: press Up to the weather line and Select it (presets, search any city, or switch °F/°C; °F by default). One-click presets: `PRESETS` in `Weather.kt` |
 | Clock format | `res/layout/activity_main.xml` (`format12Hour`) |
 
 Ideas for later: your own photos in art mode,
