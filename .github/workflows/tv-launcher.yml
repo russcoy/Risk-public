@@ -21,7 +21,17 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       # ubuntu-latest ships the Android SDK (ANDROID_HOME is already set).
+      # A fixed signing key (repo secrets) so each new APK installs over the last one.
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.HOMEBASE_KEYSTORE_B64 }}
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/homebase.jks"
+          echo "HOMEBASE_KEYSTORE=$RUNNER_TEMP/homebase.jks" >> "$GITHUB_ENV"
       - name: Build APK
+        env:
+          HOMEBASE_KEYSTORE_PASSWORD: ${{ secrets.HOMEBASE_KEYSTORE_PASSWORD }}
         run: ./gradlew --no-daemon assembleRelease
       - uses: actions/upload-artifact@v4
         with:

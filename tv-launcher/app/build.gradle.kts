@@ -16,12 +16,26 @@ android {
         versionName = "0.1.0"
     }
 
+    // Updates only install over the old app if every build is signed with the
+    // same key. CI passes a fixed keystore via HOMEBASE_KEYSTORE / _PASSWORD
+    // (from repo secrets). Without them we fall back to this machine's debug key.
+    val keystorePath = System.getenv("HOMEBASE_KEYSTORE")
+    val keystorePassword = System.getenv("HOMEBASE_KEYSTORE_PASSWORD")
+    signingConfigs {
+        if (keystorePath != null && keystorePassword != null) {
+            create("homebase") {
+                storeFile = file(keystorePath)
+                storePassword = keystorePassword
+                keyAlias = "homebase"
+                keyPassword = keystorePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so `./gradlew assembleRelease` gives an
-            // installable APK with no keystore setup. Fine for a personal sideload.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("homebase") ?: signingConfigs.getByName("debug")
         }
     }
 
