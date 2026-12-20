@@ -1,0 +1,69 @@
+# Fire TV debloat list for the Hisense 65QD6SFM (AFTCU9343B, Fire OS 8 / Android 14).
+#
+# Format: one package per line, then an optional "# comment" saying what it is.
+#   - Active lines are disabled by debloat.sh.
+#   - Lines starting with "#-" are OPTIONAL: they are skipped unless you remove
+#     the "#-" prefix.
+#   - Plain "#" lines are notes and are ignored.
+# restore.sh re-enables every package named here, active or optional.
+#
+# NEVER add these (black screen, no remote, or no way to get updates/apps back):
+#   com.amazon.tv.launcher, com.amazon.tv.settings.v2, com.amazon.vizzini,
+#   com.amazon.tv.inputpreference.service, com.amazon.tv.oobe,
+#   com.amazon.venezia, com.amazon.device.software.ota,
+#   com.amazon.tv.forcedotaupdater.v2, com.amazon.tv.easyupgrade,
+#   anything for Wi-Fi, Bluetooth or the remote.
+# debloat.sh refuses to touch anything in its built-in protected list.
+
+# === Tested on the 65QD6SFM, 2026-12-20 =====================================
+# All 16 disabled without errors and the TV rebooted cleanly to the home screen.
+# 14 stayed off after the reboot; the two marked "re-enables on reboot" came back.
+
+# --- Ads, tracking, telemetry ---
+com.amazon.kso.blackbird               # Sponsored screensaver / home-screen ads
+com.amazon.adidmanager                 # Advertising ID manager (ad tracking)
+com.amazon.client.metrics              # Usage metrics upload
+com.amazon.device.crashmanager         # Uploads crash reports to Amazon
+com.amazon.device.logmanager           # Device log collector/uploader
+
+# --- Store demo mode ---
+com.amazon.tv.democontent.provider     # Retail demo videos
+com.mediatek.tv.retaildemo             # Retail/store demo mode (MediaTek chipset)
+
+# --- Amazon apps you probably don't use ---
+com.amazon.bueller.music               # Amazon Music
+com.amazon.minitv.android.app          # Amazon miniTV
+com.amazon.cloud9                      # Silk browser
+com.amazon.tv.website_launcher         # Website tiles that open in Silk
+com.amazon.tv.csapp                    # Content-service "featured" rows on the home screen
+com.amazon.smarthomemapviewapp         # Alexa smart home map
+com.amazon.tv.matter                   # Matter smart-home support
+com.amazon.tv.alexaalerts              # Alexa alerts (re-enables on reboot; harmless)
+uk.co.freeview.s4c                     # UK Freeview / S4C app (re-enables on reboot; harmless)
+
+# === Optional: preloaded third-party apps on this TV ========================
+#-com.dazn                             # DAZN
+#-com.onemainstream.nbcunivers.android # NBC
+#-gov.nasa.amazon                      # NASA
+#-com.amazon.firetv.youtube.tv         # YouTube TV
+
+# === Optional: seen on other Fire TV models, not checked on this one ========
+# debloat.sh just reports "not found" for any of these the TV doesn't have.
+#-com.amazon.kso                       # Older name of the sponsored-ads service
+#-com.amazon.aca                       # Sponsored rows on the home screen
+#-com.amazon.hedwig                    # Promotional push notifications
+#-com.amazon.shoptv.client             # Amazon shopping overlay
+#-com.amazon.shoptv.firetv.client      # Same, newer package name
+#-com.amazon.client.metrics.api        # Metrics API used by other Amazon apps
+#-com.amazon.logan                     # Older device log uploader
+#-com.amazon.dp.logger                 # Device-platform event logger
+#-com.amazon.tcomm                     # Amazon phone-home channel (remote commands, telemetry)
+#-com.amazon.wifilocker                # Saves your Wi-Fi passwords to your Amazon account
+#-com.amazon.bueller.photos            # Amazon Photos
+#-com.amazon.ags.app                   # GameCircle (old Amazon gaming service)
+#-com.amazon.imdb.tv.android.app       # Freevee (service shut down)
+#-com.amazon.ftv.screensaver           # Amazon screensaver
+#-com.amazon.amazonvideo.livingroom    # Prime Video (keep if you watch Prime)
+#-com.amazon.device.messaging          # Amazon Device Messaging; some apps use it for notifications
+#-com.amazon.tv.livetv                 # Live TV tab (keep if you use the antenna/cable input)
+#-com.amazon.whisperplay.contentservice # Casting from Amazon apps on your phone
