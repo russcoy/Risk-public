@@ -40,6 +40,8 @@ class MainActivity : Activity() {
         val shortcuts = mutableListOf(
             Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid)),
         )
+        shortcuts += Tile(WIFI, getString(R.string.tile_wifi), getDrawable(R.drawable.ic_wifi))
+        shortcuts += Tile(BLUETOOTH, getString(R.string.tile_bluetooth), getDrawable(R.drawable.ic_bluetooth))
         // Amazon's store and home only exist on Fire TV; hide the tiles elsewhere.
         if (appStoreIntent() != null) {
             shortcuts += Tile(APP_STORE, getString(R.string.tile_app_store), getDrawable(R.drawable.ic_store))
@@ -60,6 +62,8 @@ class MainActivity : Activity() {
         when (tile.id) {
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
+            WIFI -> openSettings(Settings.ACTION_WIFI_SETTINGS)
+            BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS)
             APP_STORE -> appStoreIntent()?.let(::startActivity)
             AMAZON_HOME -> amazonHomeIntent()?.let(::startActivity)
             else -> if (!Apps.launch(this, tile.id)) {
@@ -88,6 +92,16 @@ class MainActivity : Activity() {
             .show()
     }
 
+    /** Opens a specific settings page, or the main Settings if this device doesn't have it. */
+    private fun openSettings(action: String) {
+        val intent = Intent(action)
+        try {
+            startActivity(if (intent.resolveActivity(packageManager) != null) intent else Intent(Settings.ACTION_SETTINGS))
+        } catch (e: Exception) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
+    }
+
     private fun appStoreIntent(): Intent? =
         packageManager.getLeanbackLaunchIntentForPackage(AMAZON_APPSTORE)
             ?: packageManager.getLaunchIntentForPackage(AMAZON_APPSTORE)
@@ -112,6 +126,8 @@ class MainActivity : Activity() {
         private const val ALL_APPS = "__all_apps__"
         private const val SETTINGS = "__settings__"
         private const val APP_STORE = "__app_store__"
+        private const val WIFI = "__wifi__"
+        private const val BLUETOOTH = "__bluetooth__"
         private const val AMAZON_HOME = "__amazon_home__"
         private const val AMAZON_APPSTORE = "com.amazon.venezia"
     }
