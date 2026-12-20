@@ -21,6 +21,7 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 | Screen | Remote |
 | --- | --- |
 | **Home**: clock, date, your pinned apps, then *All apps* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Art mode**: full-screen public-domain paintings that change every 3 minutes, like a "frame" TV. Opens from the *Art mode* tile, or by itself after 3 minutes untouched on Home | **◀ ▶** previous/next painting, **Select** shows the title and artist again, any other button goes back to Home. |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
 On first launch it pins whichever of Netflix, YouTube, Prime Video, Disney+,
@@ -125,6 +126,32 @@ adb uninstall dev.tvhome.launcher
 You can also toggle it in *Settings → Accessibility* on the TV if your Fire OS
 version lists third-party services there.
 
+## Art mode
+
+Paintings come from the [Art Institute of Chicago's open API](https://api.artic.edu/docs/):
+public-domain (CC0) paintings the museum flags as highlights, landscape ones
+first so they fill the TV. The list refreshes once a day and the last ~60
+images are cached, so a short internet outage doesn't blank the screen. Each
+painting gets a caption (title, artist, date) for 12 seconds.
+
+Art mode keeps the screen on for up to 4 hours after the last button press,
+then lets the TV's normal sleep timer take over.
+
+Timings: `IDLE_MS` in `MainActivity.kt`, `INTERVAL_MS` in `ArtShow.kt`,
+`MAX_ON_MS` in `ArtActivity.kt`.
+
+**As the system screensaver (optional).** Home Base also ships the slideshow as
+an Android screensaver (`ArtDream`), which would show art when the TV idles in
+*any* app. Fire OS may or may not honour a third-party screensaver; try:
+
+```sh
+adb shell settings get secure screensaver_components   # note the old value to undo
+adb shell settings put secure screensaver_components dev.tvhome.launcher/.ArtDream
+adb shell settings put secure screensaver_enabled 1
+```
+
+Undo by putting the old value back.
+
 ## Known gaps
 
 - **TV inputs (HDMI, antenna)** aren't on Home Base yet. Use the remote's input
@@ -145,7 +172,7 @@ version lists third-party services there.
 | Colours | `res/values/colors.xml`, background in `res/drawable/bg.xml` |
 | Clock format | `res/layout/activity_main.xml` (`format12Hour`) |
 
-Ideas for later: wallpaper or photo slideshow, a weather line under the clock,
+Ideas for later: your own photos in art mode, a weather line under the clock,
 a "continue watching" row, an Inputs tile.
 
 ## Project layout
@@ -160,6 +187,10 @@ tv-launcher/
 │   │   ├── TileAdapter.kt           # D-pad focusable grid tiles
 │   │   ├── Apps.kt                  # list/launch installed apps
 │   │   ├── Pins.kt                  # pinned apps, saved on device
+│   │   ├── ArtActivity.kt           # art mode screen
+│   │   ├── ArtShow.kt               # slideshow, cross-fade, captions
+│   │   ├── ArtSource.kt             # Art Institute of Chicago API + image cache
+│   │   ├── ArtDream.kt              # same slideshow as a system screensaver
 │   │   └── HomeWatcherService.kt    # swaps Amazon's home for ours
 │   └── res/                         # layouts, colours, banner, icons
 └── build.gradle.kts, settings.gradle.kts, gradlew

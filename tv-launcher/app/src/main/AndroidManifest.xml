@@ -12,6 +12,9 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
+    <!-- Art mode downloads public-domain paintings. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:banner="@drawable/banner"
@@ -49,6 +52,25 @@
             android:name=".AppPickerActivity"
             android:exported="false"
             android:screenOrientation="landscape" />
+
+        <!-- Art mode: full-screen paintings when Home Base is idle, or from the Art tile. -->
+        <activity
+            android:name=".ArtActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.TvHome.Art" />
+
+        <!-- The same paintings as a system screensaver (see ArtDream.kt). -->
+        <service
+            android:name=".ArtDream"
+            android:exported="true"
+            android:label="@string/art_label"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
 
         <!-- Fire OS will not let a third-party app become the real default home.
              This accessibility service notices when Amazon's home screen comes to

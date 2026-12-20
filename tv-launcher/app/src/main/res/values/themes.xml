@@ -6,4 +6,8 @@
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:alertDialogTheme">@android:style/Theme.DeviceDefault.Dialog.Alert</item>
     </style>
+
+    <style name="Theme.TvHome.Art">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>

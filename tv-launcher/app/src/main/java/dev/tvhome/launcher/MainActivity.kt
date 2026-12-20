@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.widget.Toast
 import androidx.recyclerview.widget.GridLayoutManager
@@ -15,6 +17,8 @@ class MainActivity : Activity() {
     private lateinit var grid: RecyclerView
     private lateinit var adapter: TileAdapter
     private lateinit var pins: Pins
+    private val idle = Handler(Looper.getMainLooper())
+    private val startArt = Runnable { startActivity(Intent(this, ArtActivity::class.java)) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +34,23 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         refresh()
+        resetIdleTimer()
+    }
+
+    override fun onPause() {
+        idle.removeCallbacks(startArt)
+        super.onPause()
+    }
+
+    /** Any button press on Home pushes art mode back by [IDLE_MS]. */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        resetIdleTimer()
+    }
+
+    private fun resetIdleTimer() {
+        idle.removeCallbacks(startArt)
+        idle.postDelayed(startArt, IDLE_MS)
     }
 
     private fun refresh(focusId: String? = null) {
@@ -38,6 +59,7 @@ class MainActivity : Activity() {
             installed[pkg]?.let { Tile(it.packageName, it.label, it.image, it.isBanner) }
         }
         adapter.tiles = pinned + listOf(
+            Tile(ART, getString(R.string.tile_art), getDrawable(R.drawable.ic_art)),
             Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid)),
             Tile(SETTINGS, getString(R.string.tile_settings), getDrawable(R.drawable.ic_settings)),
         )
@@ -50,6 +72,7 @@ class MainActivity : Activity() {
 
     private fun open(tile: Tile) {
         when (tile.id) {
+            ART -> startActivity(Intent(this, ArtActivity::class.java))
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
             else -> if (!Apps.launch(this, tile.id)) {
@@ -59,7 +82,7 @@ class MainActivity : Activity() {
     }
 
     private fun showMenu(tile: Tile) {
-        if (tile.id == ALL_APPS || tile.id == SETTINGS) return
+        if (tile.id == ART || tile.id == ALL_APPS || tile.id == SETTINGS) return
         val actions = arrayOf(
             getString(R.string.menu_move_left),
             getString(R.string.menu_move_right),
@@ -86,6 +109,9 @@ class MainActivity : Activity() {
 
     companion object {
         const val COLUMNS = 5
+        /** How long Home Base sits untouched before switching to art mode. */
+        const val IDLE_MS = 3L * 60 * 1000
+        private const val ART = "__art__"
         private const val ALL_APPS = "__all_apps__"
         private const val SETTINGS = "__settings__"
     }
