@@ -20,7 +20,7 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 
 | Screen | Remote |
 | --- | --- |
-| **Home**: clock, date, your pinned apps, then *All apps*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Home**: clock, date, your pinned apps, then *Cable (HDMI 1)*, *All apps*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
 On first launch it pins whichever of Netflix, YouTube, Prime Video, Disney+,
@@ -134,8 +134,8 @@ version lists third-party services there.
 
 ## Known gaps
 
-- **TV inputs (HDMI, antenna)** aren't on Home Base yet. Use the remote's input
-  button, or *Settings → Inputs*. Adding an Inputs tile is a good next step.
+- Only one HDMI input gets a tile (*Cable*). Hold Select on it to pick which
+  HDMI port it switches to. Other inputs are still in *Settings → Inputs*.
 - Alexa, profiles and Amazon's *Live* tab live inside Amazon's launcher, so
   they're hidden while the watcher is on. Voice search on the remote still works.
 - A Fire OS update could change how the Amazon launcher behaves. If Home Base
@@ -153,7 +153,7 @@ version lists third-party services there.
 | Clock format | `res/layout/activity_main.xml` (`format12Hour`) |
 
 Ideas for later: wallpaper or photo slideshow, a weather line under the clock,
-a "continue watching" row, an Inputs tile.
+a "continue watching" row.
 
 ## Project layout
 
