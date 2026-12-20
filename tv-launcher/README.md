@@ -20,7 +20,7 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 
 | Screen | Remote |
 | --- | --- |
-| **Home**: clock, date, your pinned apps, then *Cable (HDMI 3)*, *All apps*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Home**: clock, date, weather, your pinned apps, then *Cable (HDMI 3)*, *All apps*, *AirPlay*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
 On first launch it pins whichever of Netflix, YouTube, Prime Video, Disney+,
@@ -154,9 +154,10 @@ version lists third-party services there.
 | Starting apps | `DEFAULT_PINS` in `Pins.kt` |
 | Columns | `COLUMNS` in `MainActivity.kt`, tile size in `res/values/dimens.xml` |
 | Colours | `res/values/colors.xml`, background in `res/drawable/bg.xml` |
+| Weather city / units | `CITIES` in `Weather.kt` (picked by the TV's time zone) |
 | Clock format | `res/layout/activity_main.xml` (`format12Hour`) |
 
-Ideas for later: wallpaper or photo slideshow, a weather line under the clock,
+Ideas for later: wallpaper or photo slideshow,
 a "continue watching" row.
 
 ## Project layout
