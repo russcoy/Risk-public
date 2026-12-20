@@ -20,11 +20,11 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 
 | Screen | Remote |
 | --- | --- |
-| **Home**: clock, date, your pinned apps, then *All apps* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Home**: clock, date, your pinned apps, then *All apps*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
 On first launch it pins whichever of Netflix, YouTube, Prime Video, Disney+,
-Hulu, Max, Plex and Spotify are installed. Change that list in
+SmartTube, YouTube, Prime Video, DAZN, Hulu, Max, Plex and Spotify are installed. Change that list in
 [`Pins.kt`](app/src/main/java/dev/tvhome/launcher/Pins.kt) (`DEFAULT_PINS`).
 
 ## The catch with Fire OS (read this first)
@@ -38,10 +38,17 @@ been patched: Fire OS 8.1.5.3 and 7.7.0.6 closed the last one
 
 So Home Base uses the approach that doesn't need an exploit: a tiny
 **accessibility service** (`HomeWatcherService`) that notices when Amazon's
-home screen comes to the front (Home button, reboot, backing out of an app) and
-immediately opens Home Base on top. You may see Amazon's screen flash for a
-split second. It only reads the package name of the window in front, nothing on
-screen.
+home screen comes to the front and immediately opens Home Base on top. You may
+see Amazon's screen flash for a split second. It only reads the package name of
+the window in front and watches for the Home key (it never blocks keys or reads
+what's on screen).
+
+On Fire OS 8 the app store, search, Find and Live are tabs *inside* Amazon's
+home activity, so the watcher only jumps in when you were trying to go home:
+right after a Home press, after backing out of an app, or at boot. Opening the
+store or search from Home Base (or with the mic button) leaves them alone. Home
+Base also has **App Store** and **Fire TV home** tiles for getting to Amazon's
+screens on purpose.
 
 **Don't** run `pm disable-user com.amazon.tv.launcher` or uninstall Amazon
 packages to "force" it. That's the kind of thing that leaves a TV stuck and needing
