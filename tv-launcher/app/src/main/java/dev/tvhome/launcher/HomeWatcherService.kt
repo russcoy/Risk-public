@@ -78,6 +78,7 @@ class HomeWatcherService : AccessibilityService() {
      * screen, and not one of the Amazon screens that hand off to the launcher.
      */
     private fun isRegularApp(pkg: String): Boolean {
+        if (pkg in WATCHING_PACKAGES) return true
         if (pkg == packageName || pkg in PASS_THROUGH_PACKAGES) return false
         val pm = packageManager
         return pm.getLeanbackLaunchIntentForPackage(pkg) != null ||
@@ -93,6 +94,11 @@ class HomeWatcherService : AccessibilityService() {
         /** Package names of the stock home screen on Fire TV devices. */
         val AMAZON_HOME_PACKAGES = setOf(
             "com.amazon.tv.launcher",
+        )
+
+        /** Amazon players that aren't launchable apps but where leaving means "go home" (HDMI/cable). */
+        val WATCHING_PACKAGES = setOf(
+            "com.amazon.tv.livetv",
         )
 
         /**

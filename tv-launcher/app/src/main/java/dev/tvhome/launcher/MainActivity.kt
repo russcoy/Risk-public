@@ -58,10 +58,12 @@ class MainActivity : Activity() {
         val pinned = pins.get().mapNotNull { pkg ->
             installed[pkg]?.let { Tile(it.packageName, it.label, it.image, it.isBanner) }
         }
-        val shortcuts = mutableListOf(
-            Tile(ART, getString(R.string.tile_art), getDrawable(R.drawable.ic_art)),
-            Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid)),
-        )
+        val shortcuts = mutableListOf<Tile>()
+        if (TvInputs.findHdmi(this, TvInputs.cablePort(this)) != null) {
+            shortcuts += Tile(CABLE, getString(R.string.tile_cable, TvInputs.cablePort(this)), getDrawable(R.drawable.ic_tv))
+        }
+        shortcuts += Tile(ART, getString(R.string.tile_art), getDrawable(R.drawable.ic_art))
+        shortcuts += Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid))
         shortcuts += Tile(WIFI, getString(R.string.tile_wifi), getDrawable(R.drawable.ic_wifi))
         shortcuts += Tile(BLUETOOTH, getString(R.string.tile_bluetooth), getDrawable(R.drawable.ic_bluetooth))
         // Amazon's store and home only exist on Fire TV; hide the tiles elsewhere.
@@ -85,6 +87,8 @@ class MainActivity : Activity() {
             ART -> startActivity(Intent(this, ArtActivity::class.java))
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
+            CABLE -> TvInputs.findHdmi(this, TvInputs.cablePort(this))
+                ?.let { startActivity(TvInputs.switchIntent(it)) }
             WIFI -> openSettings(Settings.ACTION_WIFI_SETTINGS)
             BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS)
             APP_STORE -> appStoreIntent()?.let(::startActivity)
@@ -96,6 +100,10 @@ class MainActivity : Activity() {
     }
 
     private fun showMenu(tile: Tile) {
+        if (tile.id == CABLE) {
+            showCablePortMenu()
+            return
+        }
         if (tile.id.startsWith("__")) return
         val actions = arrayOf(
             getString(R.string.menu_move_left),
@@ -111,6 +119,19 @@ class MainActivity : Activity() {
                     2 -> pins.toggle(tile.id)
                 }
                 refresh(focusId = if (which == 2) null else tile.id)
+            }
+            .show()
+    }
+
+    /** Lets you pick which HDMI port the Cable tile switches to. */
+    private fun showCablePortMenu() {
+        val ports = TvInputs.hdmiPorts(this)
+        if (ports.isEmpty()) return
+        AlertDialog.Builder(this)
+            .setTitle(R.string.cable_port_title)
+            .setItems(ports.map { "HDMI $it" }.toTypedArray()) { _, which ->
+                TvInputs.setCablePort(this, ports[which])
+                refresh(focusId = CABLE)
             }
             .show()
     }
@@ -153,6 +174,7 @@ class MainActivity : Activity() {
         private const val SETTINGS = "__settings__"
         private const val APP_STORE = "__app_store__"
         private const val WIFI = "__wifi__"
+        private const val CABLE = "__cable__"
         private const val BLUETOOTH = "__bluetooth__"
         private const val AMAZON_HOME = "__amazon_home__"
         private const val AMAZON_APPSTORE = "com.amazon.venezia"
