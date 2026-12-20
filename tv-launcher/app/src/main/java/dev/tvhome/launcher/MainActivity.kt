@@ -58,11 +58,21 @@ class MainActivity : Activity() {
         val pinned = pins.get().mapNotNull { pkg ->
             installed[pkg]?.let { Tile(it.packageName, it.label, it.image, it.isBanner) }
         }
-        adapter.tiles = pinned + listOf(
+        val shortcuts = mutableListOf(
             Tile(ART, getString(R.string.tile_art), getDrawable(R.drawable.ic_art)),
             Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid)),
-            Tile(SETTINGS, getString(R.string.tile_settings), getDrawable(R.drawable.ic_settings)),
         )
+        shortcuts += Tile(WIFI, getString(R.string.tile_wifi), getDrawable(R.drawable.ic_wifi))
+        shortcuts += Tile(BLUETOOTH, getString(R.string.tile_bluetooth), getDrawable(R.drawable.ic_bluetooth))
+        // Amazon's store and home only exist on Fire TV; hide the tiles elsewhere.
+        if (appStoreIntent() != null) {
+            shortcuts += Tile(APP_STORE, getString(R.string.tile_app_store), getDrawable(R.drawable.ic_store))
+        }
+        if (amazonHomeIntent() != null) {
+            shortcuts += Tile(AMAZON_HOME, getString(R.string.tile_amazon_home), getDrawable(R.drawable.ic_launcher))
+        }
+        shortcuts += Tile(SETTINGS, getString(R.string.tile_settings), getDrawable(R.drawable.ic_settings))
+        adapter.tiles = pinned + shortcuts
         val focusIndex = focusId?.let { id -> adapter.tiles.indexOfFirst { it.id == id } } ?: 0
         grid.post {
             grid.scrollToPosition(focusIndex.coerceAtLeast(0))
@@ -75,6 +85,10 @@ class MainActivity : Activity() {
             ART -> startActivity(Intent(this, ArtActivity::class.java))
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
+            WIFI -> openSettings(Settings.ACTION_WIFI_SETTINGS)
+            BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS)
+            APP_STORE -> appStoreIntent()?.let(::startActivity)
+            AMAZON_HOME -> amazonHomeIntent()?.let(::startActivity)
             else -> if (!Apps.launch(this, tile.id)) {
                 Toast.makeText(this, R.string.app_missing, Toast.LENGTH_SHORT).show()
             }
@@ -82,7 +96,7 @@ class MainActivity : Activity() {
     }
 
     private fun showMenu(tile: Tile) {
-        if (tile.id == ART || tile.id == ALL_APPS || tile.id == SETTINGS) return
+        if (tile.id.startsWith("__")) return
         val actions = arrayOf(
             getString(R.string.menu_move_left),
             getString(R.string.menu_move_right),
@@ -101,6 +115,29 @@ class MainActivity : Activity() {
             .show()
     }
 
+    /** Opens a specific settings page, or the main Settings if this device doesn't have it. */
+    private fun openSettings(action: String) {
+        val intent = Intent(action)
+        try {
+            startActivity(if (intent.resolveActivity(packageManager) != null) intent else Intent(Settings.ACTION_SETTINGS))
+        } catch (e: Exception) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun appStoreIntent(): Intent? =
+        packageManager.getLeanbackLaunchIntentForPackage(AMAZON_APPSTORE)
+            ?: packageManager.getLaunchIntentForPackage(AMAZON_APPSTORE)
+
+    /** Amazon's own home (search, Live, Find). The watcher leaves it alone when opened from here. */
+    private fun amazonHomeIntent(): Intent? {
+        val intent = Intent(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_HOME)
+            .setPackage(HomeWatcherService.AMAZON_HOME_PACKAGES.first())
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return if (intent.resolveActivity(packageManager) != null) intent else null
+    }
+
     /** This is the home screen, so Back has nowhere to go. */
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
@@ -114,5 +151,10 @@ class MainActivity : Activity() {
         private const val ART = "__art__"
         private const val ALL_APPS = "__all_apps__"
         private const val SETTINGS = "__settings__"
+        private const val APP_STORE = "__app_store__"
+        private const val WIFI = "__wifi__"
+        private const val BLUETOOTH = "__bluetooth__"
+        private const val AMAZON_HOME = "__amazon_home__"
+        private const val AMAZON_APPSTORE = "com.amazon.venezia"
     }
 }

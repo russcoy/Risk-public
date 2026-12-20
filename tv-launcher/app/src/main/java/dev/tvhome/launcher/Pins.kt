@@ -47,9 +47,11 @@ class Pins(private val context: Context) {
 
         val DEFAULT_PINS = listOf(
             "com.netflix.ninja",            // Netflix (Fire TV build)
-            "com.amazon.firetv.youtube",    // YouTube (Fire TV build)
+            "org.smarttube.stable",         // SmartTube (ad-free YouTube, sideloaded)
+            "com.amazon.firetv.youtube.tv", // YouTube (Fire TV build)
             "com.google.android.youtube.tv",// YouTube (Android TV build)
-            "com.amazon.avod",              // Prime Video
+            "com.amazon.firebat",           // Prime Video (built into Fire OS)
+            "com.dazn",                     // DAZN
             "com.disney.disneyplus",        // Disney+
             "com.hulu.plus",                // Hulu
             "com.wbd.stream",               // Max
