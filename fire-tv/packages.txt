@@ -1,0 +1,53 @@
+# Fire TV debloat list for the Hisense 65QD6SFM (Fire OS 8).
+#
+# Format: one package per line, then an optional "# comment" saying what it is.
+#   - Active lines are disabled by debloat.sh.
+#   - Lines starting with "#-" are OPTIONAL: they are skipped unless you remove
+#     the "#-" prefix. They are things you may still want (Prime Video, the
+#     Appstore, updates) or that some people report side effects from.
+#   - Plain "#" lines are notes and are ignored.
+# restore.sh re-enables every package named here, active or optional.
+#
+# NEVER add these (the TV will boot to a black screen or lose its remote):
+#   com.amazon.tv.launcher        home screen
+#   com.amazon.tv.settings.v2     settings app
+#   com.amazon.vizzini            voice / Alexa remote input
+#   com.amazon.tv.inputpreference.service, com.amazon.tv.oobe (setup)
+# debloat.sh refuses to touch anything in its built-in protected list.
+
+# --- Ads, sponsored content and "recommendations" ---------------------------
+com.amazon.kso                         # Special-offers / ad service: sponsored home-screen banners and screensaver ads
+com.amazon.aca                         # Amazon content ads / sponsored rows on the home screen
+com.amazon.tv.csapp                    # Content-service "featured" rows pushed to the home screen
+com.amazon.hedwig                      # Promotional push notifications ("New on Prime", deals)
+com.amazon.shoptv.client               # Amazon shopping overlay / "Shop on Fire TV"
+com.amazon.shoptv.firetv.client        # Same shopping client under its newer package name
+com.amazon.device.sale.service         # Deal-of-the-day / sale promotions service
+
+# --- Telemetry, metrics and logging ------------------------------------------
+com.amazon.client.metrics              # Usage metrics upload
+com.amazon.client.metrics.api          # Metrics API used by other Amazon apps
+com.amazon.device.crashmanager         # Uploads crash reports to Amazon
+com.amazon.logan                       # Device log collector/uploader
+com.amazon.dp.logger                   # Device-platform event logger
+com.amazon.tcomm                       # Amazon "TComm" phone-home channel (remote commands, telemetry)
+com.amazon.wifilocker                  # Saves your Wi-Fi passwords to your Amazon account
+
+# --- Preinstalled Amazon apps you probably don't use -------------------------
+com.amazon.bueller.photos              # Amazon Photos
+com.amazon.bueller.music               # Amazon Music
+com.amazon.cloud9                      # Silk browser
+com.amazon.ags.app                     # GameCircle (old Amazon gaming service)
+com.amazon.imdb.tv.android.app         # Freevee (service shut down, app lingers)
+com.amazon.minitv.android.app          # Amazon miniTV
+com.amazon.ftv.screensaver             # Amazon screensaver (Fire TV falls back to a plain screen-off)
+
+# --- Optional: remove "#-" to also disable these ----------------------------
+#-com.amazon.amazonvideo.livingroom    # Prime Video (keep if you watch Prime)
+#-com.amazon.avod.thirdpartyclient     # Prime Video, older package name
+#-com.amazon.venezia                   # Amazon Appstore (disable = no app installs/updates)
+#-com.amazon.device.software.ota       # System OTA updates (stops Amazon re-adding things, also stops security fixes)
+#-com.amazon.tv.forcedotaupdater.v2    # Forced OTA updater
+#-com.amazon.device.messaging          # Amazon Device Messaging; some apps use it for push notifications
+#-com.amazon.tv.livetv                 # Live TV tab (keep if you use the antenna/cable input)
+#-com.amazon.whisperplay.contentservice # Casting from Amazon apps on your phone
