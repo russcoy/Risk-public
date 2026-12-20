@@ -20,7 +20,7 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 
 | Screen | Remote |
 | --- | --- |
-| **Home**: clock, date, your pinned apps, then *Cable (HDMI 1)*, *Art mode*, *All apps*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Home**: clock, date, your pinned apps, then *Cable (HDMI 3)*, *Art mode*, *All apps*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
 | **Art mode**: full-screen public-domain paintings that change every 3 minutes, like a "frame" TV. Opens from the *Art mode* tile, or by itself after 3 minutes untouched on Home | **◀ ▶** previous/next painting, **Select** shows the title and artist again, any other button goes back to Home. |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
