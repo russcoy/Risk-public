@@ -21,6 +21,8 @@
     <string name="menu_remove">Remove from home</string>
     <string name="app_missing">That app is not installed anymore</string>
     <string name="tile_art">Art mode</string>
+    <string name="tile_ambient">Ambient</string>
+    <string name="ambient_failed">Couldn\'t open Amazon Ambient</string>
     <string name="art_label">Home Base art</string>
     <string name="art_loading">Fetching paintings…</string>
     <string name="art_offline">Can\'t reach the museum right now. Trying again in a minute.</string>

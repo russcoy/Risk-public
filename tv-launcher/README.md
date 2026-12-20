@@ -20,7 +20,7 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 
 | Screen | Remote |
 | --- | --- |
-| **Home**: clock, date, weather, your pinned apps, then *Cable (HDMI 3)*, *Art mode*, *All apps*, *AirPlay*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Home**: clock, date, weather, your pinned apps, then *Cable (HDMI 3)*, *Art mode*, *Ambient*, *All apps*, *AirPlay*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
 | **Art mode**: full-screen public-domain paintings that change every 3 minutes, like a "frame" TV. Opens from the *Art mode* tile, or by itself after 3 minutes untouched on Home | **◀ ▶** previous/next painting, **Select** shows the title and artist again, any other button goes back to Home. |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
@@ -150,6 +150,11 @@ then lets the TV's normal sleep timer take over.
 
 Timings: `IDLE_MS` in `MainActivity.kt`, `INTERVAL_MS` in `ArtShow.kt`,
 `MAX_ON_MS` in `ArtActivity.kt`.
+
+**Amazon Ambient.** On Fire TVs that ship Amazon's Ambient Experience, an
+*Ambient* tile opens it (`com.amazon.screensaver.LAUNCH_AMBIENT`); hold Select
+or press ☰ on that tile for Amazon's Ambient settings. Art mode and Ambient are
+independent; use whichever you like.
 
 **As the system screensaver (optional).** Home Base also ships the slideshow as
 an Android screensaver (`ArtDream`), which would show art when the TV idles in
