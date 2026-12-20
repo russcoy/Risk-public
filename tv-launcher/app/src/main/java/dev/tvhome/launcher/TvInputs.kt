@@ -10,7 +10,7 @@ import android.media.tv.TvInputManager
 object TvInputs {
 
     /** Default HDMI port for the Cable tile. Change it on the TV: hold Select on the tile. */
-    const val DEFAULT_CABLE_PORT = 1
+    const val DEFAULT_CABLE_PORT = 3
 
     fun cablePort(context: Context): Int =
         context.getSharedPreferences("inputs", Context.MODE_PRIVATE).getInt("cable_port", DEFAULT_CABLE_PORT)
