@@ -87,10 +87,10 @@ class MainActivity : Activity() {
             ART -> startActivity(Intent(this, ArtActivity::class.java))
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
-            CABLE -> TvInputs.findHdmi(this, TvInputs.cablePort(this))
-                ?.let { startActivity(TvInputs.switchIntent(it)) }
+            CABLE -> startActivity(Intent(this, CableActivity::class.java))
             WIFI -> openSettings(Settings.ACTION_WIFI_SETTINGS)
-            BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS)
+            // Fire OS has no BLUETOOTH_SETTINGS page; headphones pair under Controllers & Bluetooth.
+            BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS, "android.settings.CONTROLLERS_SETTINGS")
             APP_STORE -> appStoreIntent()?.let(::startActivity)
             AMAZON_HOME -> amazonHomeIntent()?.let(::startActivity)
             else -> if (!Apps.launch(this, tile.id)) {
@@ -137,10 +137,11 @@ class MainActivity : Activity() {
     }
 
     /** Opens a specific settings page, or the main Settings if this device doesn't have it. */
-    private fun openSettings(action: String) {
-        val intent = Intent(action)
+    private fun openSettings(vararg actions: String) {
+        val intent = actions.map { Intent(it) }.firstOrNull { it.resolveActivity(packageManager) != null }
+            ?: Intent(Settings.ACTION_SETTINGS)
         try {
-            startActivity(if (intent.resolveActivity(packageManager) != null) intent else Intent(Settings.ACTION_SETTINGS))
+            startActivity(intent)
         } catch (e: Exception) {
             startActivity(Intent(Settings.ACTION_SETTINGS))
         }

@@ -1,8 +1,6 @@
 package dev.tvhome.launcher
 
 import android.content.Context
-import android.content.Intent
-import android.media.tv.TvContract
 import android.media.tv.TvInputInfo
 import android.media.tv.TvInputManager
 
@@ -42,8 +40,4 @@ object TvInputs {
             }
             ?: hdmi.sortedBy { it.id }.getOrNull(port - 1)
     }
-
-    fun switchIntent(input: TvInputInfo): Intent =
-        Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(input.id))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }

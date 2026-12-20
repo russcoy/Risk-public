@@ -99,6 +99,7 @@ class HomeWatcherService : AccessibilityService() {
         /** Amazon players that aren't launchable apps but where leaving means "go home" (HDMI/cable). */
         val WATCHING_PACKAGES = setOf(
             "com.amazon.tv.livetv",
+            "com.amazon.tv.inputpreference.service", // HDMI input player
         )
 
         /**

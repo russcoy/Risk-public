@@ -161,7 +161,9 @@ Undo by putting the old value back.
 
 ## Known gaps
 
-- Only one HDMI input gets a tile (*Cable*). Hold Select on it to pick which
+- The *Cable* tile shows the HDMI input inside Home Base (Fire OS blocks apps
+  from opening Amazon's own HDMI player). If the TV refuses, it opens Amazon's
+  Inputs screen instead. Hold Select on it to pick which
   HDMI port it switches to. Other inputs are still in *Settings → Inputs*.
 - Alexa, profiles and Amazon's *Live* tab live inside Amazon's launcher, so
   they're hidden while the watcher is on. Voice search on the remote still works.
