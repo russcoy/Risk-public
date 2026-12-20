@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.KeyEvent
+import android.widget.Toast
 
 /**
  * Full-screen view of an HDMI input (the cable box), shown inside Home Base.
@@ -16,7 +17,7 @@ import android.view.KeyEvent
  * Fire OS only lets Amazon's own apps open its HDMI player directly
  * (com.amazon.tv.permission.TUNE_INPUT is signature|privileged), so we tune the
  * input ourselves with the standard TvView API. If the TV refuses or no picture
- * arrives, we fall back to Amazon's Inputs screen so you're one click away.
+ * arrives, we fall back to Amazon's home screen (its Inputs row) with a hint.
  * Back or Home leaves.
  */
 class CableActivity : Activity() {
@@ -64,14 +65,18 @@ class CableActivity : Activity() {
     private fun openInputsScreen() {
         handler.removeCallbacks(fallback)
         if (isFinishing) return
-        val inputs = Intent(AMAZON_INPUTS_ACTION).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // Amazon's Inputs screen needs a privileged permission, so go to Amazon's
+        // home instead, which has an Inputs row. The watcher leaves it alone because
+        // we opened it.
+        Toast.makeText(this, getString(R.string.cable_fallback, TvInputs.cablePort(this)), Toast.LENGTH_LONG).show()
+        val amazonHome = Intent(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_HOME)
+            .setPackage(HomeWatcherService.AMAZON_HOME_PACKAGES.first())
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
-            startActivity(
-                if (inputs.resolveActivity(packageManager) != null) inputs
-                else Intent(android.provider.Settings.ACTION_SETTINGS)
-            )
+            startActivity(amazonHome)
         } catch (e: Exception) {
-            Log.w(TAG, "Could not open Inputs screen", e)
+            Log.w(TAG, "Could not open Amazon home", e)
         }
         finish()
     }
@@ -95,6 +100,5 @@ class CableActivity : Activity() {
     companion object {
         private const val TAG = "HomeBaseCable"
         private const val PICTURE_TIMEOUT_MS = 6_000L
-        const val AMAZON_INPUTS_ACTION = "com.amazon.tv.inputpreference.action.LAUNCH_INPUTS"
     }
 }
