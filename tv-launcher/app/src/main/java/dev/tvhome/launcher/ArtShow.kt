@@ -29,6 +29,7 @@ class ArtShow(private val root: View) {
     private val status: TextView = root.findViewById(R.id.art_status)
     private val ambient: View = root.findViewById(R.id.art_ambient)
     private var ambientLeft = true
+    private val weather: TextView = root.findViewById<TextView>(R.id.art_weather).apply { visibility = View.VISIBLE }
 
     private var playlist: List<Artwork> = emptyList()
     private var index = -1
@@ -130,6 +131,7 @@ class ArtShow(private val root: View) {
         ambient.bringToFront()
         status.bringToFront()
         moveAmbient()
+        Weather.showIn(weather) // cached line now, refreshed if older than 30 min
 
         title.text = art.title
         byline.text = listOf(art.artist, art.date).filter { it.isNotBlank() }.joinToString(", ")

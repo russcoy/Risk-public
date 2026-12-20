@@ -20,7 +20,7 @@ Inspired by the "vibe-code your own TV OS" wave (The Verge, TechCrunch's
 
 | Screen | Remote |
 | --- | --- |
-| **Home**: clock, date, your pinned apps, then *Cable (HDMI 3)*, *Art mode*, *All apps*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
+| **Home**: clock, date, weather, your pinned apps, then *Cable (HDMI 3)*, *Art mode*, *All apps*, *AirPlay*, *Wi-Fi*, *Bluetooth*, *App Store*, *Fire TV home* and *Settings* | D-pad moves, **Select** opens. **Hold Select** or press **☰** on a tile to move it left/right or remove it. Back does nothing (it's home). |
 | **Art mode**: full-screen public-domain paintings that change every 3 minutes, like a "frame" TV. Opens from the *Art mode* tile, or by itself after 3 minutes untouched on Home | **◀ ▶** previous/next painting, **Select** shows the title and artist again, any other button goes back to Home. |
 | **All apps**: every installed app, pinned ones marked ★ | **Select** opens the app. **Hold Select** or **☰** pins/unpins it. |
 
@@ -141,8 +141,8 @@ Paintings come from the [Art Institute of Chicago's open API](https://api.artic.
 public-domain (CC0) paintings the museum flags as highlights, landscape ones
 first so they fill the TV. The list refreshes once a day and the last ~60
 images are cached, so a short internet outage doesn't blank the screen. Each
-painting gets a caption (title, artist, date) for 12 seconds. A large clock and
-date sit in a top corner, Amazon "ambient" style, and swap corners with each
+painting gets a caption (title, artist, date) for 12 seconds. A large clock, date and
+the weather sit in a top corner, Amazon "ambient" style, and swap corners with each
 painting so nothing stays in one spot.
 
 Art mode keeps the screen on for up to 4 hours after the last button press,
@@ -183,9 +183,10 @@ Undo by putting the old value back.
 | Starting apps | `DEFAULT_PINS` in `Pins.kt` |
 | Columns | `COLUMNS` in `MainActivity.kt`, tile size in `res/values/dimens.xml` |
 | Colours | `res/values/colors.xml`, background in `res/drawable/bg.xml` |
+| Weather city / units | `CITIES` in `Weather.kt` (picked by the TV's time zone) |
 | Clock format | `res/layout/activity_main.xml` (`format12Hour`) |
 
-Ideas for later: your own photos in art mode, a weather line under the clock,
+Ideas for later: your own photos in art mode,
 a "continue watching" row.
 
 ## Project layout

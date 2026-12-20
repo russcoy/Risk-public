@@ -35,6 +35,7 @@ class MainActivity : Activity() {
         super.onResume()
         refresh()
         resetIdleTimer()
+        Weather.showIn(findViewById(R.id.weather))
     }
 
     override fun onPause() {
@@ -66,6 +67,9 @@ class MainActivity : Activity() {
         shortcuts += Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid))
         shortcuts += Tile(WIFI, getString(R.string.tile_wifi), getDrawable(R.drawable.ic_wifi))
         shortcuts += Tile(BLUETOOTH, getString(R.string.tile_bluetooth), getDrawable(R.drawable.ic_bluetooth))
+        if (launchIntentFor(AIRPLAY) != null) {
+            shortcuts += Tile(AIRPLAY_TILE, getString(R.string.tile_airplay), getDrawable(R.drawable.ic_airplay))
+        }
         // Amazon's store and home only exist on Fire TV; hide the tiles elsewhere.
         if (appStoreIntent() != null) {
             shortcuts += Tile(APP_STORE, getString(R.string.tile_app_store), getDrawable(R.drawable.ic_store))
@@ -88,6 +92,7 @@ class MainActivity : Activity() {
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
             CABLE -> startActivity(Intent(this, CableActivity::class.java))
+            AIRPLAY_TILE -> launchIntentFor(AIRPLAY)?.let(::startActivity)
             WIFI -> openSettings(Settings.ACTION_WIFI_SETTINGS)
             // Fire OS has no BLUETOOTH_SETTINGS page; headphones pair under Controllers & Bluetooth.
             BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS, "android.settings.CONTROLLERS_SETTINGS")
@@ -153,9 +158,11 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun appStoreIntent(): Intent? =
-        packageManager.getLeanbackLaunchIntentForPackage(AMAZON_APPSTORE)
-            ?: packageManager.getLaunchIntentForPackage(AMAZON_APPSTORE)
+    private fun appStoreIntent(): Intent? = launchIntentFor(AMAZON_APPSTORE)
+
+    private fun launchIntentFor(pkg: String): Intent? =
+        packageManager.getLeanbackLaunchIntentForPackage(pkg)
+            ?: packageManager.getLaunchIntentForPackage(pkg)
 
     /** Amazon's own home (search, Live, Find). The watcher leaves it alone when opened from here. */
     private fun amazonHomeIntent(): Intent? {
@@ -185,5 +192,7 @@ class MainActivity : Activity() {
         private const val BLUETOOTH = "__bluetooth__"
         private const val AMAZON_HOME = "__amazon_home__"
         private const val AMAZON_APPSTORE = "com.amazon.venezia"
+        private const val AIRPLAY_TILE = "__airplay__"
+        private const val AIRPLAY = "com.apple.airplay.amazon.airplay" // Apple's AirPlay for Fire TV
     }
 }
