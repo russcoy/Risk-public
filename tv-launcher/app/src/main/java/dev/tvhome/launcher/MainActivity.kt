@@ -91,8 +91,14 @@ class MainActivity : Activity() {
             WIFI -> openSettings(Settings.ACTION_WIFI_SETTINGS)
             // Fire OS has no BLUETOOTH_SETTINGS page; headphones pair under Controllers & Bluetooth.
             BLUETOOTH -> openSettings(Settings.ACTION_BLUETOOTH_SETTINGS, "android.settings.CONTROLLERS_SETTINGS")
-            APP_STORE -> appStoreIntent()?.let(::startActivity)
-            AMAZON_HOME -> amazonHomeIntent()?.let(::startActivity)
+            APP_STORE -> appStoreIntent()?.let {
+                HomeWatcherService.allowAmazonFor()
+                startActivity(it)
+            }
+            AMAZON_HOME -> amazonHomeIntent()?.let {
+                HomeWatcherService.allowAmazonFor()
+                startActivity(it)
+            }
             else -> if (!Apps.launch(this, tile.id)) {
                 Toast.makeText(this, R.string.app_missing, Toast.LENGTH_SHORT).show()
             }

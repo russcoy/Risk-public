@@ -45,9 +45,11 @@ the window in front and watches for the Home key (it never blocks keys or reads
 what's on screen).
 
 On Fire OS 8 the app store, search, Find and Live are tabs *inside* Amazon's
-home activity, so the watcher only jumps in when you were trying to go home:
-right after a Home press, after backing out of an app, or at boot. Opening the
-store or search from Home Base (or with the mic button) leaves them alone. Home
+home activity, so the watcher leaves Amazon's screen alone when you got there
+from the store, voice search or the keyboard, or opened it from Home Base's
+own tiles. Any other time Amazon's home shows up (Home button, backing out of
+an app, boot) it swaps Home Base in. `adb logcat -s HomeWatcher` shows each
+decision. Home
 Base also has **App Store** and **Fire TV home** tiles for getting to Amazon's
 screens on purpose.
 
