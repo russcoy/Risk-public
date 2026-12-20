@@ -1,0 +1,15 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@color/tile_bg" />
+            <corners android:radius="14dp" />
+            <stroke android:width="4dp" android:color="@color/tile_focus" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/tile_bg" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</selector>

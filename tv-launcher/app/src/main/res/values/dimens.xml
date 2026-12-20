@@ -1,0 +1,5 @@
+<resources>
+    <!-- Sized for 5 columns on a 1080p/4K TV (960dp wide). -->
+    <dimen name="tile_width">160dp</dimen>
+    <dimen name="tile_image_height">90dp</dimen>
+</resources>

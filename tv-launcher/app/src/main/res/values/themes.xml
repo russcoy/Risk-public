@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.TvHome" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:alertDialogTheme">@android:style/Theme.DeviceDefault.Dialog.Alert</item>
+    </style>
+
+    <style name="Theme.TvHome.Art">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>
