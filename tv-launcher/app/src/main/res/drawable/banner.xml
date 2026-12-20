@@ -1,0 +1,7 @@
+<!-- 320x180 Leanback banner shown in the Fire TV app list -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#FF101522" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#FF4F8CFF" android:pathData="M160,40L200,75L189,75L189,140L170,140L170,108L150,108L150,140L131,140L131,75L120,75Z" />
+</vector>
