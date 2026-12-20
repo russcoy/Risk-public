@@ -5,6 +5,7 @@
     <string name="tile_all_apps">All apps</string>
     <string name="tile_settings">Settings</string>
     <string name="tile_cable">Cable (HDMI %1$d)</string>
+    <string name="cable_fallback">Couldn\'t open the cable box here. Pick HDMI %1$d in Inputs.</string>
     <string name="cable_port_title">Which HDMI input is the cable box on?</string>
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_bluetooth">Bluetooth</string>
