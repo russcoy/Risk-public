@@ -3,7 +3,9 @@ package dev.tvhome.launcher
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
+import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import java.util.concurrent.Executors
@@ -25,6 +27,8 @@ class ArtShow(private val root: View) {
     private val title: TextView = root.findViewById(R.id.art_title)
     private val byline: TextView = root.findViewById(R.id.art_byline)
     private val status: TextView = root.findViewById(R.id.art_status)
+    private val ambient: View = root.findViewById(R.id.art_ambient)
+    private var ambientLeft = true
 
     private var playlist: List<Artwork> = emptyList()
     private var index = -1
@@ -123,7 +127,9 @@ class ArtShow(private val root: View) {
         back = old
         front.bringToFront()
         caption.bringToFront()
+        ambient.bringToFront()
         status.bringToFront()
+        moveAmbient()
 
         title.text = art.title
         byline.text = listOf(art.artist, art.date).filter { it.isNotBlank() }.joinToString(", ")
@@ -131,6 +137,18 @@ class ArtShow(private val root: View) {
         main.removeCallbacks(hideCaption)
         caption.animate().alpha(1f).setDuration(FADE_MS).start()
         main.postDelayed(hideCaption, CAPTION_MS)
+    }
+
+    /** Fade the clock out, swap it to the other top corner, fade it back in. */
+    private fun moveAmbient() {
+        ambient.animate().alpha(0f).setDuration(FADE_MS).withEndAction {
+            ambientLeft = !ambientLeft
+            val lp = ambient.layoutParams as FrameLayout.LayoutParams
+            lp.gravity = Gravity.TOP or if (ambientLeft) Gravity.START else Gravity.END
+            ambient.layoutParams = lp
+            (ambient as android.widget.LinearLayout).gravity = if (ambientLeft) Gravity.START else Gravity.END
+            ambient.animate().alpha(1f).setDuration(FADE_MS).start()
+        }.start()
     }
 
     companion object {

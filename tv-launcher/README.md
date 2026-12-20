@@ -141,7 +141,9 @@ Paintings come from the [Art Institute of Chicago's open API](https://api.artic.
 public-domain (CC0) paintings the museum flags as highlights, landscape ones
 first so they fill the TV. The list refreshes once a day and the last ~60
 images are cached, so a short internet outage doesn't blank the screen. Each
-painting gets a caption (title, artist, date) for 12 seconds.
+painting gets a caption (title, artist, date) for 12 seconds. A large clock and
+date sit in a top corner, Amazon "ambient" style, and swap corners with each
+painting so nothing stays in one spot.
 
 Art mode keeps the screen on for up to 4 hours after the last button press,
 then lets the TV's normal sleep timer take over.

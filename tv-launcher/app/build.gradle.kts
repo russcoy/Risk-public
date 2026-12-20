@@ -12,8 +12,8 @@ android {
         // Fire OS 7 = API 28, Fire OS 8 = API 30. 26 keeps older sticks working too.
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     // Updates only install over the old app if every build is signed with the

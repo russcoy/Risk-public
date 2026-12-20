@@ -67,14 +67,52 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
-            <TextClock
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:format12Hour="h:mm"
-                android:format24Hour="HH:mm"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
         </LinearLayout>
+    </LinearLayout>
+
+    <!-- Ambient corner: big clock, date and weather. Hops between top corners
+         with each painting so nothing sits in one spot for hours. -->
+    <LinearLayout
+        android:id="@+id/art_ambient"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="40dp"
+        android:orientation="vertical">
+
+        <TextClock
+            android:id="@+id/art_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="12"
+            android:textColor="#F2FFFFFF"
+            android:textSize="48sp" />
+
+        <TextClock
+            android:id="@+id/art_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEEE, MMMM d"
+            android:format24Hour="EEEE, MMMM d"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="10"
+            android:textColor="#E6FFFFFF"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/art_weather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="10"
+            android:textColor="#E6FFFFFF"
+            android:textSize="16sp"
+            android:visibility="gone" />
     </LinearLayout>
 
     <TextView
