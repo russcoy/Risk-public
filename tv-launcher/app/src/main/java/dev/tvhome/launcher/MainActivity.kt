@@ -64,8 +64,9 @@ class MainActivity : Activity() {
             shortcuts += Tile(CABLE, getString(R.string.tile_cable, TvInputs.cablePort(this)), getDrawable(R.drawable.ic_tv))
         }
         shortcuts += Tile(ART, getString(R.string.tile_art), getDrawable(R.drawable.ic_art))
-        // Amazon's Ambient Experience (photos, art, widgets), on Fire TVs that ship it.
-        if (ambientIntent() != null || ambientSettingsIntent() != null) {
+        // Amazon's Ambient Experience settings (photos, art, widgets), on Fire TVs that ship it.
+        // Starting Ambient itself needs an Amazon-only permission, so the tile opens its settings.
+        if (ambientSettingsIntent() != null) {
             shortcuts += Tile(AMBIENT, getString(R.string.tile_ambient), getDrawable(R.drawable.ic_art))
         }
         shortcuts += Tile(ALL_APPS, getString(R.string.tile_all_apps), getDrawable(R.drawable.ic_grid))
@@ -93,7 +94,7 @@ class MainActivity : Activity() {
     private fun open(tile: Tile) {
         when (tile.id) {
             ART -> startActivity(Intent(this, ArtActivity::class.java))
-            AMBIENT -> openAmbient(ambientIntent() ?: ambientSettingsIntent())
+            AMBIENT -> openAmbient(ambientSettingsIntent())
             ALL_APPS -> startActivity(Intent(this, AppPickerActivity::class.java))
             SETTINGS -> startActivity(Intent(Settings.ACTION_SETTINGS))
             CABLE -> startActivity(Intent(this, CableActivity::class.java))
@@ -120,8 +121,6 @@ class MainActivity : Activity() {
             showCablePortMenu()
             return
         }
-        // Hold Select (or ☰) on Ambient opens Amazon's Ambient settings.
-        if (tile.id == AMBIENT) return openAmbient(ambientSettingsIntent())
         if (tile.id.startsWith("__")) return
         val actions = arrayOf(
             getString(R.string.menu_move_left),
@@ -167,7 +166,6 @@ class MainActivity : Activity() {
 
     private fun appStoreIntent(): Intent? = launchIntentFor(AMAZON_APPSTORE)
 
-    private fun ambientIntent(): Intent? = resolved(Intent(AMBIENT_LAUNCH_ACTION))
     private fun ambientSettingsIntent(): Intent? = resolved(Intent(AMBIENT_SETTINGS_ACTION))
 
     private fun resolved(intent: Intent): Intent? =
@@ -206,7 +204,6 @@ class MainActivity : Activity() {
         const val IDLE_MS = 3L * 60 * 1000
         private const val ART = "__art__"
         private const val AMBIENT = "__ambient__"
-        private const val AMBIENT_LAUNCH_ACTION = "com.amazon.screensaver.LAUNCH_AMBIENT"
         private const val AMBIENT_SETTINGS_ACTION = "com.amazon.tv.ftvambient.action.SETTINGS"
         private const val ALL_APPS = "__all_apps__"
         private const val SETTINGS = "__settings__"

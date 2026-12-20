@@ -152,8 +152,9 @@ Timings: `IDLE_MS` in `MainActivity.kt`, `INTERVAL_MS` in `ArtShow.kt`,
 `MAX_ON_MS` in `ArtActivity.kt`.
 
 **Amazon Ambient.** On Fire TVs that ship Amazon's Ambient Experience, an
-*Ambient* tile opens it (`com.amazon.screensaver.LAUNCH_AMBIENT`); hold Select
-or press ☰ on that tile for Amazon's Ambient settings. Art mode and Ambient are
+*Ambient* tile opens Amazon's Ambient settings
+(`com.amazon.tv.ftvambient.action.SETTINGS`). Starting Ambient directly needs
+an Amazon-only permission, so that's as close as a regular app can get. Art mode and Ambient are
 independent; use whichever you like.
 
 **As the system screensaver (optional).** Home Base also ships the slideshow as
