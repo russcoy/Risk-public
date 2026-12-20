@@ -74,6 +74,7 @@ class CableActivity : Activity() {
             .setPackage(HomeWatcherService.AMAZON_HOME_PACKAGES.first())
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
+            HomeWatcherService.allowAmazonFor()
             startActivity(amazonHome)
         } catch (e: Exception) {
             Log.w(TAG, "Could not open Amazon home", e)
